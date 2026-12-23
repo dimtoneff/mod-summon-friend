@@ -13,7 +13,7 @@
  *
  * The mechanism is the core's own, taken from Spell::EffectSummonPlayer:
  *
- *   target->SetSummonPoint(map, x, y, z)   expires after MAX_PLAYER_SUMMON_DELAY
+ *   target->SetSummonPoint(summoner)       expires after MAX_PLAYER_SUMMON_DELAY
  *   SMSG_SUMMON_REQUEST (guid, zone, ms)   the client shows the dialog
  *
  * A yes comes back as CMSG_SUMMON_RESPONSE and goes through
@@ -156,10 +156,8 @@ public:
             return false;
         }
 
-        // Next to the summoner, not on top: the same point `.summon` uses.
-        float x, y, z;
-        summoner->GetClosePoint(x, y, z, friendPlayer->GetObjectSize());
-        friendPlayer->SetSummonPoint(summoner->GetMapId(), x, y, z);
+        // The core derives the point from the summoner and remembers its instance.
+        friendPlayer->SetSummonPoint(summoner);
 
         WorldPacket data(SMSG_SUMMON_REQUEST, 8 + 4 + 4);
         data << summoner->GetGUID();

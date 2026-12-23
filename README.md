@@ -30,7 +30,7 @@ position. Handing them to players lets anyone pull the others away mid-quest.
 The module does two things, both taken from `Spell::EffectSummonPlayer`:
 
 ```cpp
-target->SetSummonPoint(map, x, y, z);          // expires after MAX_PLAYER_SUMMON_DELAY (120 s)
+target->SetSummonPoint(summoner);               // expires after MAX_PLAYER_SUMMON_DELAY (120 s)
 SMSG_SUMMON_REQUEST << guid << zone << 120000;  // the client shows the dialog
 ```
 
